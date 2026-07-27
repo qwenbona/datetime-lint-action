@@ -1,0 +1,17 @@
+name: 'Python Datetime Lint'
+description: 'Catch common Python datetime bugs: naive timestamps, deprecated utcnow(), timezone comparison errors'
+inputs:
+  path:
+    description: 'Directory to scan (default: entire repo)'
+    required: false
+    default: '.'
+  fail-on-warning:
+    description: 'Exit with error code if warnings found'
+    required: false
+    default: 'true'
+runs:
+  using: 'composite'
+  steps:
+    - name: Run datetime lint
+      shell: bash
+      run: python3 ${{ github.action_path }}/lint.py "${{ inputs.path }}" "${{ inputs.fail-on-warning }}"
